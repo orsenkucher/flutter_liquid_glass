@@ -352,8 +352,8 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox {
 
     final picture = recorder.endRecording();
     final image = picture.toImageSync(
-      size.width.ceil(),
-      size.height.ceil(),
+      max(1, size.width.ceil()),
+      max(1, size.height.ceil()),
     );
 
     logger.fine(buffer.toString());

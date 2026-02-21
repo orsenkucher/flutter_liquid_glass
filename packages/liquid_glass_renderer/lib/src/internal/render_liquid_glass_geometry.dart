@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
@@ -252,8 +253,8 @@ abstract class RenderLiquidGlassGeometry extends RenderProxyBox {
   ) {
     final bounds = geometryBounds.snapToPixels(devicePixelRatio);
 
-    final width = (bounds.width * devicePixelRatio).ceil();
-    final height = (bounds.height * devicePixelRatio).ceil();
+    final width = max(1, (bounds.width * devicePixelRatio).ceil());
+    final height = max(1, (bounds.height * devicePixelRatio).ceil());
 
     geometryShader.setFloatUniforms((value) {
       value
@@ -345,8 +346,8 @@ class UnrenderedGeometryCache extends GeometryCache {
   @override
   Future<RenderedGeometryCache> renderAsync() async {
     final image = await matte.toImage(
-      matteBounds.width.ceil(),
-      matteBounds.height.ceil(),
+      max(1, matteBounds.width.ceil()),
+      max(1, matteBounds.height.ceil()),
     );
     return RenderedGeometryCache(
       matte: image,
@@ -360,8 +361,8 @@ class UnrenderedGeometryCache extends GeometryCache {
   @override
   RenderedGeometryCache render() {
     final image = matte.toImageSync(
-      matteBounds.width.ceil(),
-      matteBounds.height.ceil(),
+      max(1, matteBounds.width.ceil()),
+      max(1, matteBounds.height.ceil()),
     );
     dispose();
     return RenderedGeometryCache(

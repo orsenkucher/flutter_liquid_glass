@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -291,8 +292,8 @@ class _ShaderLayer extends OffsetLayer {
 
     final scene = builder.build();
     final image = scene.toImageSync(
-      (devicePixelRatio * bounds.width).ceil(),
-      (devicePixelRatio * bounds.height).ceil(),
+      max(1, (devicePixelRatio * bounds.width).ceil()),
+      max(1, (devicePixelRatio * bounds.height).ceil()),
     );
     scene.dispose();
     return image;

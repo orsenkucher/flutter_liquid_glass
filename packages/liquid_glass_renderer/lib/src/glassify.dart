@@ -362,8 +362,8 @@ class _GlassifyShaderLayer extends OffsetLayer {
     builder.pop();
 
     return builder.build().toImageSync(
-          (devicePixelRatio * bounds.width).floor(),
-          (devicePixelRatio * bounds.height).floor(),
+          max(1, (devicePixelRatio * bounds.width).floor()),
+          max(1, (devicePixelRatio * bounds.height).floor()),
         );
   }
 
